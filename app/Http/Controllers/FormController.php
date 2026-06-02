@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 
 class FormController extends Controller
@@ -23,14 +24,25 @@ class FormController extends Controller
       return back()->with('success', 'Data inserted successfully!');
     }
 
-    public function login(request $request){
-        $user= user::where("email",$request->email)->first();
+   public function login(Request $request)
+{
+   $request->validate([
+    'email' => 'required|email',
+    'password' => 'required',
+   ]);
 
-        if($user || !Hash::check($request->password,$user->password)){
-            return redirect('/dashboard');
-        }
-        else{
-            return back()->with('error', 'Invalid email or password!');
-        }
-    }
+   if(Auth::attempt([
+    'email' => $request->email,
+    'password' => $request->password,
+   ]))
+   {
+    return redirect()->intended('dashboard');
+   } 
+    else
+    {
+     return back()->withErrors([
+          'email' => 'Invalid credentials.',
+     ]);
+   }
+   }
 }

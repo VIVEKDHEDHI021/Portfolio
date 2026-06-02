@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,7 +83,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/skills">
+                    <a class="nav-link" href="/skill">
                         Skills
                     </a>
                 </li>

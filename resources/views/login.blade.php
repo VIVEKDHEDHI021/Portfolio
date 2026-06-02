@@ -152,6 +152,10 @@
         <button type="submit" class="btn btn-primary">
             Login
         </button>
+        <div class="bottom-text">
+        forgot your password?
+        <a href="/forgot-password">Reset Password</a>
+    </div>
     </form>
 
     <div class="bottom-text">
